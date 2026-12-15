@@ -10,7 +10,7 @@ herencia, clase abstracta e interface, encapsulamiento, sobrecarga y sobrescritu
 ## Integrantes
 | Integrante | Parte desarrollada |
 |---|---|
-| [Nombre 1] | Repositorio, jerarquía de productos (`Producto`, `Descontable`, `Laptop`, `Procesador`, `Accesorio`), `ProductoDAO` e `Inventario` |
+| Sherlon Lisber Serrano Garcia | Repositorio, jerarquía de productos (`Producto`, `Descontable`, `Laptop`, `Procesador`, `Accesorio`), `ProductoDAO` e `Inventario` |
 | [Nombre 2] | `Cliente`, `ProValidacion` (String), `ClienteDAO` y `GestorClientes` |
 | [Nombre 3] | `ProCotizacion` (Math), `DetalleVenta`, `Venta`, `VentaDAO` y `GestorVentas` |
 | [Nombre 4] | `Main` (menús), `Consola` (lectura segura) y `ReporteInventario` |
