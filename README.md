@@ -121,7 +121,7 @@ separada: si más adelante se cambiara por JDBC y una base real, solo habría qu
 | Polimorfismo | Una lista de `Producto` guarda laptops, procesadores y accesorios; cada uno muestra su propio `toString` y garantía |
 
 ### Reglas de negocio
-- Descuento por volumen en cada venta: 5 % desde 10 unidades y 10 % desde 20 unidades.
+- Descuento por volumen en cada venta: 5 % desde 3 unidades, 10 % desde 5 y 15 % desde 10 unidades.
 - IGV del 18 % sobre la base imponible (subtotal menos descuento).
 - Descuento general de productos: máximo 20 % para laptops y 10 % para accesorios; los procesadores no admiten descuento.
 - No se permite vender más unidades que el stock, ni repetir códigos de producto, ni RUC de cliente.
