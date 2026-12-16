@@ -12,9 +12,9 @@ herencia, clase abstracta e interface, encapsulamiento, sobrecarga y sobrescritu
 |---|---|
 | Sherlon Lisber Serrano Garcia | Repositorio, jerarquía de productos (`Producto`, `Descontable`, `Laptop`, `Procesador`, `Accesorio`), `ProductoDAO` e `Inventario` |
 | Alvaro Carita Huaman | `Cliente`, `ProValidacion` (String), `ClienteDAO` y `GestorClientes` |
-| [Nombre 3] | `ProCotizacion` (Math), `DetalleVenta`, `Venta`, `VentaDAO` y `GestorVentas` |
-| [Ricardo Chauca Velazco] | `Main` (menús), `Consola` (lectura segura) y `ReporteInventario` |
-| [Yanire Alcantara Salinas] | `DatosIniciales`, plan de pruebas y evidencias, README y coordinación del video |
+| Angelo Leonardo Fabrizio Cuadros Castillo | `ProCotizacion` (Math), `DetalleVenta`, `Venta`, `VentaDAO` y `GestorVentas` |
+| Ricardo Chauca Velazco | `Main` (menús), `Consola` (lectura segura) y `ReporteInventario` |
+| Yanire Alcantara Salinas | `DatosIniciales`, plan de pruebas y evidencias, README y coordinación del video |
 
 ## Tecnologías utilizadas
 Java 21, Maven, IntelliJ IDEA, Git y GitHub.
@@ -47,7 +47,6 @@ src/main/java/pe/edu/isil/
     ├── ProValidacion.java     Validaciones con String
     ├── ProCotizacion.java     Cálculos con Math
     └── Consola.java           Lectura segura desde consola
-docs/                          Plan de pruebas y reparto
 evidencias/                    Capturas de funcionamiento
 ```
 
@@ -127,7 +126,20 @@ separada: si más adelante se cambiara por JDBC y una base real, solo habría qu
 - No se permite vender más unidades que el stock, ni repetir códigos de producto, ni RUC de cliente.
 
 ## Pruebas y evidencias
-El plan de pruebas está en [`docs/PLAN_DE_PRUEBAS.md`](docs/PLAN_DE_PRUEBAS.md) y las capturas en la carpeta [`evidencias/`](evidencias/).
+Se probaron los menús de Productos, Clientes, Ventas y Reportes. Las capturas están en la carpeta [`evidencias/`](evidencias/).
+
+| Prueba | Resultado |
+|---|---|
+| Venta de 10 unidades (5 % de descuento) | Subtotal S/ 5360.00, descuento S/ 268.00, IGV S/ 916.56, total S/ 6008.56 |
+| Venta de 20 unidades (10 % de descuento) | Total S/ 16970.76 |
+| Venta de 1 unidad (sin descuento) | Total S/ 2038.45 |
+| Venta con más unidades que el stock | "Stock insuficiente" y no se registra |
+| Código de producto o RUC repetido | Se rechaza con mensaje de error |
+| Descuento general de 15 % | Se aplica solo a las 5 laptops; los procesadores no lo admiten |
+| Letras o datos vacíos en los menús | Se vuelve a pedir el dato; el programa no se cierra |
+| Inventario vacío | Los reportes avisan "No hay productos para analizar" |
+
+Limitaciones conocidas: los datos son temporales (se pierden al cerrar el programa) y las tablas de arreglos tienen capacidad fija (200 productos, 100 clientes y 500 ventas).
 
 ## Video de exposición
 [Pegar aquí el enlace del video de YouTube]
