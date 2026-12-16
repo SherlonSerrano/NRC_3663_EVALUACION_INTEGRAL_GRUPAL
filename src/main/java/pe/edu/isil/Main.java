@@ -1,5 +1,6 @@
 package pe.edu.isil;
 
+import java.util.ArrayList;
 import java.util.List;
 import pe.edu.isil.dao.ClienteDAO;
 import pe.edu.isil.dao.DatosIniciales;
@@ -7,6 +8,7 @@ import pe.edu.isil.dao.ProductoDAO;
 import pe.edu.isil.dao.VentaDAO;
 import pe.edu.isil.modelo.Accesorio;
 import pe.edu.isil.modelo.Cliente;
+import pe.edu.isil.modelo.DetalleVenta;
 import pe.edu.isil.modelo.Laptop;
 import pe.edu.isil.modelo.Procesador;
 import pe.edu.isil.modelo.Producto;
@@ -39,7 +41,7 @@ public class Main {
         // 2) Los servicios cargan los datos de la base a sus colecciones
         inventario = new Inventario(productoDAO);
         gestorClientes = new GestorClientes(clienteDAO);
-        gestorVentas = new GestorVentas(ventaDAO);
+        gestorVentas = new GestorVentas(ventaDAO, inventario);
         inventario.cargarDesdeBD();
         gestorClientes.cargarDesdeBD();
         gestorVentas.cargarDesdeBD();
@@ -339,16 +341,16 @@ public class Main {
                     break;
                 case 3:
                     String numero = consola.leerTexto("Número de venta (ejemplo V-1234): ");
-                    Venta venta = gestorVentas.buscarPorNumero(numero);
+                    Venta venta = gestorVentas.buscar(numero);
                     if (venta != null) {
-                        venta.mostrarComprobante();
+                        mostrarComprobante(venta);
                     } else {
                         System.out.println("No se encontró ninguna venta con ese número.");
                     }
                     break;
                 case 4:
                     System.out.println("\n[VENTAS DE MAYOR A MENOR TOTAL]");
-                    gestorVentas.listarOrdenadasPorTotal();
+                    gestorVentas.listarOrdenadasPorTotalDesc();
                     break;
                 case 5:
                     Venta mayor = gestorVentas.ventaMayor();
@@ -360,7 +362,7 @@ public class Main {
                     break;
                 case 6:
                     String ruc = consola.leerTexto("RUC del cliente: ");
-                    List<Venta> deCliente = gestorVentas.ventasDeCliente(ruc);
+                    List<Venta> deCliente = ventasDeCliente(ruc);
                     if (deCliente.isEmpty()) {
                         System.out.println("Ese cliente no tiene ventas registradas.");
                     } else {
@@ -370,7 +372,7 @@ public class Main {
                     }
                     break;
                 case 7:
-                    System.out.println("Ventas registradas: " + gestorVentas.cantidad());
+                    System.out.println("Ventas registradas: " + gestorVentas.getVentas().size());
                     System.out.println("Total vendido: " + ProCotizacion.formatearMonto(gestorVentas.totalVendido()));
                     break;
                 case 0:
@@ -392,7 +394,11 @@ public class Main {
         }
         System.out.println("Cliente: " + cliente.getRazonSocial());
 
-        Venta venta = new Venta(gestorVentas.generarNumeroUnico(), cliente);
+        Venta venta = new Venta(cliente);
+        // Si el número aleatorio ya existe, se genera otra venta
+        while (gestorVentas.buscar(venta.getNumeroVenta()) != null) {
+            venta = new Venta(cliente);
+        }
         boolean seguir = true;
         while (seguir) {
             String codigo = consola.leerTexto("Código del producto: ");
@@ -402,7 +408,7 @@ public class Main {
             } else {
                 System.out.println(producto);
                 int cantidad = consola.leerEnteroPositivo("Cantidad: ");
-                int enVenta = venta.cantidadDe(producto.getCodigo());
+                int enVenta = cantidadEnVenta(venta, producto);
                 if (enVenta + cantidad > producto.getStock()) {
                     System.out.println("Stock insuficiente (disponible: " + producto.getStock()
                             + ", ya en la venta: " + enVenta + ").");
@@ -414,22 +420,54 @@ public class Main {
             seguir = consola.confirmar("¿Agregar otro producto?");
         }
 
-        if (venta.estaVacia()) {
+        if (venta.getDetalles().isEmpty()) {
             System.out.println("La venta no tiene productos y se canceló.");
             return;
         }
-        venta.calcularTotales();
-        venta.mostrarComprobante();
+        mostrarComprobante(venta);
         if (consola.confirmar("¿Confirmar la venta?")) {
-            String error = gestorVentas.confirmarVenta(venta, inventario);
-            if (error.equals("")) {
-                System.out.println("¡Venta " + venta.getNumero() + " registrada con éxito!");
+            if (gestorVentas.confirmarVenta(venta)) {
+                System.out.println("¡Venta " + venta.getNumeroVenta() + " registrada con éxito!");
             } else {
-                System.out.println("Error: " + error);
+                System.out.println("Error: no se pudo registrar la venta. Revise el stock.");
             }
         } else {
             System.out.println("Venta cancelada.");
         }
+    }
+
+    private static int cantidadEnVenta(Venta venta, Producto producto) {
+        int cantidad = 0;
+        for (DetalleVenta detalle : venta.getDetalles()) {
+            if (detalle.getProducto().equals(producto)) {
+                cantidad += detalle.getCantidad();
+            }
+        }
+        return cantidad;
+    }
+
+    private static List<Venta> ventasDeCliente(String ruc) {
+        List<Venta> encontradas = new ArrayList<>();
+        for (Venta v : gestorVentas.getVentas()) {
+            if (v.getCliente().getRuc().equals(ruc)) {
+                encontradas.add(v);
+            }
+        }
+        return encontradas;
+    }
+
+    private static void mostrarComprobante(Venta venta) {
+        System.out.println("\n----- COMPROBANTE " + venta.getNumeroVenta() + " -----");
+        System.out.println("Cliente: " + venta.getCliente().getRazonSocial()
+                + " (" + venta.getCliente().getRuc() + ")");
+        for (DetalleVenta detalle : venta.getDetalles()) {
+            System.out.println(detalle);
+        }
+        System.out.println("Subtotal: " + ProCotizacion.formatearMonto(venta.getSubtotal()));
+        System.out.println("Descuento: " + ProCotizacion.formatearMonto(venta.getDescuento()));
+        System.out.println("Base imponible: " + ProCotizacion.formatearMonto(venta.getBaseImponible()));
+        System.out.println("IGV (18%): " + ProCotizacion.formatearMonto(venta.getIgv()));
+        System.out.println("Total: " + ProCotizacion.formatearMonto(venta.getTotal()));
     }
 
     // ===================== REPORTES =====================
