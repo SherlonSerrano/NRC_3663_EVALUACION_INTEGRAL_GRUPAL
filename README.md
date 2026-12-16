@@ -13,7 +13,7 @@ herencia, clase abstracta e interface, encapsulamiento, sobrecarga y sobrescritu
 | Sherlon Lisber Serrano Garcia | Repositorio, jerarquía de productos (`Producto`, `Descontable`, `Laptop`, `Procesador`, `Accesorio`), `ProductoDAO` e `Inventario` |
 | Alvaro Carita Huaman | `Cliente`, `ProValidacion` (String), `ClienteDAO` y `GestorClientes` |
 | [Nombre 3] | `ProCotizacion` (Math), `DetalleVenta`, `Venta`, `VentaDAO` y `GestorVentas` |
-| [Nombre 4] | `Main` (menús), `Consola` (lectura segura) y `ReporteInventario` |
+| [Ricardo Chauca Velazco] | `Main` (menús), `Consola` (lectura segura) y `ReporteInventario` |
 | [Yanire Alcantara Salinas] | `DatosIniciales`, plan de pruebas y evidencias, README y coordinación del video |
 
 ## Tecnologías utilizadas
