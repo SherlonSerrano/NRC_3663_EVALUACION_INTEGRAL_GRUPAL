@@ -14,7 +14,7 @@ herencia, clase abstracta e interface, encapsulamiento, sobrecarga y sobrescritu
 | Alvaro Carita Huaman | `Cliente`, `ProValidacion` (String), `ClienteDAO` y `GestorClientes` |
 | [Nombre 3] | `ProCotizacion` (Math), `DetalleVenta`, `Venta`, `VentaDAO` y `GestorVentas` |
 | [Nombre 4] | `Main` (menús), `Consola` (lectura segura) y `ReporteInventario` |
-| [Nombre 5] | `DatosIniciales`, plan de pruebas y evidencias, README y coordinación del video |
+| [Yanire Alcantara Salinas] | `DatosIniciales`, plan de pruebas y evidencias, README y coordinación del video |
 
 ## Tecnologías utilizadas
 Java 21, Maven, IntelliJ IDEA, Git y GitHub.
