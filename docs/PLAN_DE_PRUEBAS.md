@@ -1,7 +1,6 @@
 # Plan de pruebas
 
-Cada prueba se ejecutó con los datos iniciales (20 productos, 4 clientes, 0 ventas). Los resultados esperados
-ya fueron verificados con un cálculo aparte. Completar la columna **Obtenido** y guardar una captura en `evidencias/`
+Cada prueba se ejecutó con los datos iniciales (20 productos, 4 clientes, 0 ventas). Completar la columna **Obtenido** y guardar una captura en `evidencias/`
 con el nombre del número de prueba (por ejemplo `P03.png`).
 
 Datos de ejemplo útiles: RUC `20123456789` (TECNO PERÚ SAC), `10456789012` (JUAN PÉREZ SOTO).
@@ -52,15 +51,15 @@ Datos de ejemplo útiles: RUC `20123456789` (TECNO PERÚ SAC), `10456789012` (JU
 | V01 | Cliente no registrado | RUC `99999999999` | "Cliente no registrado. Regístrelo primero en el menú de Clientes." | |
 | V02 | Producto inexistente | Código `ZZZ` | "No se encontró ningún producto con ese código." | |
 | V03 | Stock insuficiente | `P010` con cantidad `2` (stock 1) | "Stock insuficiente (disponible: 1, ya en la venta: 0)." | |
-| V04 | Venta con 10 unidades | Cliente `20123456789`; `P006` ×3 y otra vez ×2 (se unen en 5); `P011` ×5 | Subtotal S/ 5360.00; descuento 5 % S/ 268.00; base S/ 5092.00; IGV S/ 916.56; **total S/ 6008.56**. `P006` aparece en una sola línea de 5 unidades | |
+| V04 | Venta con 10 unidades | Cliente `20123456789`; `P006` ×3 y otra vez ×2 (se unen en 5); `P011` ×5 | Subtotal S/ 5360.00; descuento 15 % S/ 804.00; base S/ 4556.00; IGV S/ 820.08; **total S/ 5376.08**. `P006` aparece en una sola línea de 5 unidades | |
 | V05 | Venta cancelada | Armar una venta y responder `N` al confirmar | "Venta cancelada." y el stock no cambia | |
-| V06 | Venta con 20 unidades | Cliente `10456789012`; `P007` ×20 | Subtotal S/ 15980.00; descuento 10 % S/ 1598.00; base S/ 14382.00; IGV S/ 2588.76; **total S/ 16970.76** | |
+| V06 | Venta con 20 unidades | Cliente `10456789012`; `P007` ×20 | Subtotal S/ 15980.00; descuento 15 % S/ 2397.00; base S/ 13583.00; IGV S/ 2444.94; **total S/ 16027.94** | |
 | V07 | Venta sin descuento | `P010` ×1 | Descuento 0 %; IGV S/ 310.95; **total S/ 2038.45** | |
-| V08 | Historial | Opción 2 | 3 ventas con número, cliente, unidades y total | |
-| V09 | Ordenadas por total | Opción 4 | S/ 16970.76, S/ 6008.56, S/ 2038.45 | |
-| V10 | Mayor monto | Opción 5 | La venta de S/ 16970.76 (JUAN PÉREZ SOTO) | |
+| V08 | Historial | Opción 2 | 3 ventas con número, cliente, subtotal, descuento, base, IGV y total | |
+| V09 | Ordenadas por total | Opción 4 | S/ 16027.94, S/ 5376.08, S/ 2038.45 | |
+| V10 | Mayor monto | Opción 5 | La venta de S/ 16027.94 (JUAN PÉREZ SOTO) | |
 | V11 | Ventas de un cliente | `20123456789` | 2 ventas | |
-| V12 | Total vendido | Opción 7 | 3 ventas; **S/ 25017.77** | |
+| V12 | Total vendido | Opción 7 | 3 ventas; **S/ 23442.47** | |
 | V13 | Ver comprobante | Número de una venta (por ejemplo el de V04) | Se muestra su comprobante completo | |
 | V14 | Comprobante inexistente | `V-0000` | "No se encontró ninguna venta con ese número." | |
 | V15 | Stock tras las ventas | Buscar `P006`, `P007`, `P010` | Stock 15, 0 y 0 (V04, V06 y V07 lo descontaron) | |
@@ -80,12 +79,12 @@ Datos de ejemplo útiles: RUC `20123456789` (TECNO PERÚ SAC), `10456789012` (JU
 | M01 | Letras o signos en un menú | `abc`, `-1` | "Ingrese un número entero válido..." y vuelve a preguntar; no se cierra | |
 | M02 | Opción fuera de rango | `99` | "Opción no válida. Intente nuevamente." | |
 | M03 | Dato obligatorio vacío | Enter sin escribir en "Código a eliminar" | "El dato no puede estar vacío." y vuelve a preguntar | |
-| M04 | Sin ventas | Opciones 2, 4, 5 y 7 del menú Ventas sin haber vendido | "Aún no se han registrado ventas." y total S/ 0.00 | |
+| M04 | Sin ventas | Opciones 2, 4, 5 y 7 del menú Ventas sin haber vendido | Opciones 2 y 4: "No hay ventas registradas."; opción 5: "Aún no se han registrado ventas."; opción 7: total S/ 0.00 | |
 | M05 | Sin clientes | Eliminar los 4 clientes y listar | "No hay clientes registrados." | |
-| M06 | Sin productos | Eliminar los 20 productos; listar y abrir los reportes | "El inventario está vacío." y los reportes avisan "No hay productos para analizar."; valor total S/ 0.00 | |
+| M06 | Sin productos | Eliminar los 20 productos; listar y abrir los reportes | "El inventario está vacío."; los reportes 1, 4 y 5 avisan "No hay productos para analizar."; cantidad por tipo muestra 0 y el valor total S/ 0.00 | |
 | M07 | Salir | Opción 0 en el menú principal | "Saliendo del sistema Computec... ¡Hasta luego!" | |
 
 ## Limitaciones conocidas
 - Los datos viven solo en memoria: al cerrar el programa se pierden (la base de datos es temporal, por indicación del profesor).
-- La capacidad de las tablas de arreglos es fija: 200 productos, 100 clientes y 500 ventas.
+- La capacidad de las tablas de arreglos es fija: 200 productos, 100 clientes y 100 ventas.
 - El descuento general es acumulativo: aplicarlo dos veces reduce dos veces el precio.
