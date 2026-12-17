@@ -142,4 +142,4 @@ Se probaron los menús de Productos, Clientes, Ventas y Reportes. Las capturas e
 Limitaciones conocidas: los datos son temporales (se pierden al cerrar el programa) y las tablas de arreglos tienen capacidad fija (200 productos, 100 clientes y 500 ventas).
 
 ## Video de exposición
-[Pegar aquí el enlace del video de YouTube]
+https://youtu.be/3B5MY8rICZk
